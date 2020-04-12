@@ -1,0 +1,1 @@
+Specifically: compare lockstep signals, and bitstream ADDRESS_MAP critical warnings
