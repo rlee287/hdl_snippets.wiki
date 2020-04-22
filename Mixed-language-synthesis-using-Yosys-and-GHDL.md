@@ -1,0 +1,1 @@
+This uses the (currently experimental) GHDL Yosys plugin and outputs a Verilog netlist.
