@@ -19,7 +19,7 @@ Possible signal set:
 
 ```
 {signal: [
-  {name: "clk",   wave: "p......|......."},
+  {name: "clk",    wave: "p......|......."},
   ["write",
   {name: "waddr",  wave: "x3x4.x.|x5678x."},
   {name: "wstrb",  wave: "x3x4.x.|x5678x."},
