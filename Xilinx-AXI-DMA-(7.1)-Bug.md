@@ -8,6 +8,39 @@ Trace using Xilinx's AXI DMA core (end of the trace is a steady state for the st
 
 Both DMA systems were set up as `MM2S -> axis_squarer.vhd -> S2MM`.
 
+Configuration for ZipCPU's MM2S:
+
+```verilog
+parameter	C_AXI_ADDR_WIDTH = 32,
+parameter	C_AXI_DATA_WIDTH = 32,
+parameter	C_AXI_ID_WIDTH = 1,
+parameter [0:0]	OPT_UNALIGNED = 1'b0,
+parameter [0:0]	OPT_TLAST = 1'b1, // Was 0
+parameter [7:0]	ABORT_KEY = 8'h6d,
+parameter	LGFIFO = 9,
+parameter	LGLEN  = 20,
+parameter	AXI_ID = 0
+```
+
+Configuration for ZipCPU's S2MM:
+
+```verilog
+parameter	C_AXI_ADDR_WIDTH = 32,
+parameter	C_AXI_DATA_WIDTH = 32,
+parameter	C_AXI_ID_WIDTH = 1,
+parameter	C_AXIS_TUSER_WIDTH = 0,
+parameter [0:0]	OPT_TLAST_SYNC = 1,
+parameter [0:0]	OPT_TREADY_WHILE_IDLE = 0, // Was 1
+parameter [7:0]	ABORT_KEY = 8'h26,
+parameter	LGFIFO = 9,
+parameter	LGLEN  = C_AXI_ADDR_WIDTH-1,
+parameter [C_AXI_ID_WIDTH-1:0]	AXI_ID = 0,
+```
+
+Configuration for Xilinx's DMA:
+
+![xilinx_dma_config](https://user-images.githubusercontent.com/14067959/82590102-f7301080-9b51-11ea-8fa6-181b42ec275c.png)
+
 `axis_squarer.vhd` (which would more accurately be called `axis_inverter`):
 
 ```vhdl
