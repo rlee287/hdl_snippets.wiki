@@ -349,3 +349,33 @@ if s_axis_tlast = '1' or (counter_start_long = 7 and insert_tlast)
 then Xilinx's DMA core works properly:
 
 ![ILAdata_xilinx_working_nolast](https://user-images.githubusercontent.com/14067959/82598791-074eec80-9b60-11ea-9858-71fe4c9c10d3.png)
+
+```
+---Running DMA with Xilinx core (Trial 1)---
+Sending 128 bytes [0 1 2 3 4 5 6 7 8 9 A B C D E F 10 11 12 13 14 15 16 17 18 19
+ 1A 1B 1C 1D 1E 1F ]
+Rx status once RX pause is 00001002
+Tx status once TX pause is 00001002
+Transmitted 128 bytes
+Received 128 bytes [FFFFFFFF FFFFFFFE FFFFFFFD FFFFFFFC FFFFFFFB FFFFFFFA FFFFFF
+F9 FFFFFFF8 FFFFFFF7 FFFFFFF6 FFFFFFF5 FFFFFFF4 FFFFFFF3 FFFFFFF2 FFFFFFF1 FFFFF
+FF0 FFFFFFEF FFFFFFEE FFFFFFED FFFFFFEC FFFFFFEB FFFFFFEA FFFFFFE9 FFFFFFE8 FFFF
+FFE7 FFFFFFE6 FFFFFFE5 FFFFFFE4 FFFFFFE3 FFFFFFE2 FFFFFFE1 FFFFFFE0 ]
+Rx status once done is 00001002
+Tx status once done is 00001002
+Total received count is 128
+Receive counter is 1
+---Running DMA with ZipCPU core (Trial 2)---                                    
+Sending 128 bytes [0 1 2 3 4 5 6 7 8 9 A B C D E F 10 11 12 13 14 15 16 17 18 19
+ 1A 1B 1C 1D 1E 1F ]                                                            
+MM2S Status before begin is 00090000                                            
+S2MM Status before begin is 00090000                                            
+MM2S Status after begin is 80090000                                             
+S2MM Status after begin is 20090000                                             
+MM2S Status at end is 20090000                                                  
+S2MM Status at end is 20090000                                                  
+Received 128 bytes [FFFFFFFF FFFFFFFE FFFFFFFD FFFFFFFC FFFFFFFB FFFFFFFA FFFFFF
+F9 FFFFFFF8 FFFFFFF7 FFFFFFF6 FFFFFFF5 FFFFFFF4 FFFFFFF3 FFFFFFF2 FFFFFFF1 FFFFF
+FF0 FFFFFFEF FFFFFFEE FFFFFFED FFFFFFEC FFFFFFEB FFFFFFEA FFFFFFE9 FFFFFFE8 FFFF
+FFE7 FFFFFFE6 FFFFFFE5 FFFFFFE4 FFFFFFE3 FFFFFFE2 FFFFFFE1 FFFFFFE0 ]
+```
