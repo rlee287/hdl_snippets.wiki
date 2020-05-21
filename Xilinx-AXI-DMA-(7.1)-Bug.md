@@ -333,3 +333,19 @@ F9 FFFFFFF8 FFFFFFF7 FFFFFFF6 FFFFFFF5 FFFFFFF4 FFFFFFF3 FFFFFFF2 FFFFFFF1 FFFFF
 FF0 FFFFFFEF FFFFFFEE FFFFFFED FFFFFFEC FFFFFFEB FFFFFFEA FFFFFFE9 FFFFFFE8 FFFF
 FFE7 FFFFFFE6 FFFFFFE5 FFFFFFE4 FFFFFFE3 FFFFFFE2 FFFFFFE1 FFFFFFE0 ]
 ```
+
+Update: If the added `TLAST` signalling is disabled by replacing
+
+```
+if s_axis_tlast = '1' or counter_start_long = 7 then
+```
+
+with
+
+```
+if s_axis_tlast = '1' or (counter_start_long = 7 and insert_tlast)
+```
+
+then Xilinx's DMA core works properly:
+
+![ILAdata_xilinx_working_nolast](https://user-images.githubusercontent.com/14067959/82598791-074eec80-9b60-11ea-9858-71fe4c9c10d3.png)
