@@ -343,7 +343,7 @@ if s_axis_tlast = '1' or counter_start_long = 7 then
 with
 
 ```
-if s_axis_tlast = '1' or (counter_start_long = 7 and insert_tlast)
+if s_axis_tlast = '1' or (counter_start_long = 7 and insert_tlast) --insert_tlast is boolean false
 ```
 
 then Xilinx's DMA core works properly:
