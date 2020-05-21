@@ -6,7 +6,7 @@ Trace using Xilinx's AXI DMA core (end of the trace is a steady state for the st
 
 ![ILAdata_xilinx_broken](https://user-images.githubusercontent.com/14067959/82589199-a23fca80-9b50-11ea-9a32-c2d53066c632.png)
 
-Both DMA systems were set up as `MM2S -> axis_squarer.vhd -> S2MM`.
+Both DMA systems were set up as `MM2S -> axis_squarer.vhd -> S2MM`, and both indicated a status of idle through the control interface at the end.
 
 Configuration for ZipCPU's MM2S:
 
