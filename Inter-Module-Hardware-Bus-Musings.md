@@ -2,6 +2,8 @@ Ideas for a bus standard somewhere in between Wishbone and AXI-Lite.
 
 Two channels: a read channel and a write channel
 
+This is actually turning out to be "Wishbone but with independent read and write channels", so I may not actually develop this further.
+
 Goals:
 * Simultaneous reads and writes without too much extra complexity
 * Well-defined semantics for which happens if both read and writes are attempted simultaneously to the same address
