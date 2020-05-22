@@ -379,3 +379,5 @@ F9 FFFFFFF8 FFFFFFF7 FFFFFFF6 FFFFFFF5 FFFFFFF4 FFFFFFF3 FFFFFFF2 FFFFFFF1 FFFFF
 FF0 FFFFFFEF FFFFFFEE FFFFFFED FFFFFFEC FFFFFFEB FFFFFFEA FFFFFFE9 FFFFFFE8 FFFF
 FFE7 FFFFFFE6 FFFFFFE5 FFFFFFE4 FFFFFFE3 FFFFFFE2 FFFFFFE1 FFFFFFE0 ]
 ```
+
+Update 2: The discussion at https://twitter.com/zipcpu/status/1263548602242211840 about this indicates that the TLAST behavior is intentional. The last 4 samples read in seem to also be intentional behavior. Nevertheless, I maintain that the MM2S status indication of IDLE when, in fact, it did not send all of its data, is still a bug, even if the rest can be labelled as "intended behavior".
