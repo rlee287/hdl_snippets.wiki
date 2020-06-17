@@ -1,0 +1,19 @@
+# Mixed Language Simulation
+
+## Pre-synthesis Simulation
+
+This would require using some other interfacing technique, and I am not sure what that would look like.
+
+## Post-synthesis Simulation
+
+Yosys with the GHDL Yosys plugin can be used to read in the source files, and the final result can be exported with `write_verilog`. This produces a top module that can be used with a Verilog testbench and simulated with Icarus Verilog, or a C++ testbench simulated with Verilator. Using a VHDL testbench requires a `write_vhdl` command, which I am currently developing.
+
+# Mixed Language Formal Verification
+
+Interfaces between modules can be checked using SystemVerilog Assertions (SVA) or Property Specification Language (PSL), and the assertions module bound in a top-level testbench that is checked with SymbiYosys. Checking module internals is limited to SVA within Verilog/SV, and PSL within VHDL (either with VHDL-2008 or by passing `-fpsl` to GHDL to parse PSL directives in comments). It may be possible to use PSL with Verilog/SV, but I have not attempted to do so.
+
+The major factor preventing the use of SVA to check VHDL modules is the lack of support for the `bind` keyword in Yosys. A secondary quality-of-life improvement would be the export of the `src` attribute from the GHDL Yosys plugin.
+
+# Mixed Language Synthesis
+
+This is already possible with Yosys and the GHDL Yosys plugin, and what remains is implementing the rest of VHDL in GHDL (mainly VHDL-2008 features and PSL), and hunting down bugs in the tooling.
