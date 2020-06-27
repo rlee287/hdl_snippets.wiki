@@ -1,3 +1,12 @@
+# Language Feature Support (Yosys and GHDL)
+
+Features that I would need:
+* SV `bind` (mentioned below)
+
+Features that others have mentioned wanting in tools:
+* SV interfaces
+* VHDL unconstrained records(?)
+
 # Mixed Language Simulation
 
 ## Pre-synthesis Simulation
