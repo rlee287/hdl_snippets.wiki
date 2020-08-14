@@ -26,3 +26,16 @@ The major factor preventing the use of SVA to check VHDL modules is the lack of 
 # Mixed Language Synthesis
 
 This is already possible with Yosys and the GHDL Yosys plugin, and what remains is implementing the rest of VHDL in GHDL (mainly VHDL-2008 features and PSL), and hunting down bugs in the tooling.
+
+# Other Ideas (gathered from the Digital Design HQ Discord)
+
+This is a fairly unorganized set of points, but here goes:
+
+ * "better cross-clock constraint support in nextpnr"
+ * "replace [or augment?] ABC with something that can preserve net names"
+ * Simulator that supports VHDL and SV, with debug tools
+ * Better SV support in OSS Yosys
+ * nmigen cxxsim but for Rust
+ * Replacement for GTKWave
+
+Points so far from awygle and Sayfrog
