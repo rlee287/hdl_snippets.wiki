@@ -5,7 +5,8 @@ Features that I would need:
 
 Features that others have mentioned wanting in tools:
 * SV interfaces
-* VHDL unconstrained records(?)
+* SVA (sequences?) (e.g. `|=>`) from JohnMoser
+* VHDL unconstrained record support (FL4SHK, but others have also filed bug reports/feature requests)
 
 # Mixed Language Simulation
 
