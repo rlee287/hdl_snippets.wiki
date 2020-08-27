@@ -1,6 +1,6 @@
 Ideas for a bus standard somewhere in between Wishbone and AXI-Lite.
 
-Two channels: a read channel and a write channel
+Two channels: a read channel and a write channel.
 
 Goals:
 * Simultaneous reads and writes without too much extra complexity
@@ -8,7 +8,7 @@ Goals:
 * Skid buffers, if required, should go on controlling interfaces (people will be developing peripherals much more often than masters)
 * Return all results at the same time as when they are ready (i.e. no separate W and B channels)
 * At most one outstanding transaction on each channel at a time
-* No separate burst support (this shouldn't be necessary if 100% throughput is possible without bursts)
+* No separate burst support (this shouldn't be necessary if 100% throughput is possible without bursts).
 
 Bus definition will include a ready-made set of formal properties (and ideally bus standard converters)
 
