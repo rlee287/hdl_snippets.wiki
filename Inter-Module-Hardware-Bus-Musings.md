@@ -5,7 +5,7 @@ Two channels: a read channel and a write channel.
 Goals:
 * Simultaneous reads and writes without too much extra complexity
 * Well-defined semantics for which happens if both read and writes are attempted simultaneously to the same address: both are rejected with an error
-* Skid buffers, if required, should go on controlling interfaces (people will be developing peripherals much more often than masters)
+* Skid buffers, if required, should go on controlling interfaces (people will be developing peripherals much more often than controllers and infrastructures)
 * Return all results at the same time as when they are ready (i.e. no separate W and B channels)
 * At most one outstanding transaction on each channel at a time
 * No separate burst support (this shouldn't be necessary if 100% throughput is possible without bursts).
@@ -25,14 +25,16 @@ Possible signal set:
   {name: "wstrb",  wave: "x3x4.x.|x5678x."},
   {name: "wdata",  wave: "x3x4.x.|x5678x."},
   {name: "wvalid", wave: "0101.0.|.11110."},
-  {name: "wack",   wave: "1.0.10.|1.1111."},
+  {name: "wrecv",  wave: "1.0.10.|1.1111."},
+  {name: "wdone",  wave: "0..1010|..11110"},
   {name: "wstatus",wave: "0..3040|..56780"}
   ],
   ["read",
   {name: "raddr",  wave: "x3x4.x.|x5678x."},
   {name: "rstrb",  wave: "x3x4.x.|x5678x."},
   {name: "rvalid", wave: "0101.0.|.11110."},
-  {name: "rack",   wave: "1.0.10.|1.1111."},
+  {name: "rrecv",  wave: "1.0.10.|1.1111."},
+  {name: "rdone",  wave: "0..1010|..11110"},
   {name: "rdata",  wave: "0..3040|..56780"},
   {name: "rstatus",wave: "0..3040|..56780"}
   ]
