@@ -2,21 +2,19 @@ Ideas for a bus standard somewhere in between Wishbone and AXI-Lite.
 
 Two channels: a read channel and a write channel
 
-This is actually turning out to be "Wishbone but with independent read and write channels", so I may not actually develop this further.
-
 Goals:
 * Simultaneous reads and writes without too much extra complexity
-* Well-defined semantics for which happens if both read and writes are attempted simultaneously to the same address
-* Skid buffers, if required, should go on master interfaces (people will be developing peripherals much more often than masters)
+* Well-defined semantics for which happens if both read and writes are attempted simultaneously to the same address: both are rejected with an error
+* Skid buffers, if required, should go on controlling interfaces (people will be developing peripherals much more often than masters)
 * Return all results at the same time as when they are ready (i.e. no separate W and B channels)
 * At most one outstanding transaction on each channel at a time
-* No separate burst support (this shouldn't be necesssary if 100% throughput is possible without bursts)
+* No separate burst support (this shouldn't be necessary if 100% throughput is possible without bursts)
 
 Bus definition will include a ready-made set of formal properties (and ideally bus standard converters)
 
 Possible signal set:
 
- * Handshakes: `*VALID`, `*READY`, `*DONE`
+ * Handshakes: `*VALID`, `*ACK`, `*DONE`
  * Data: `*ADDR`, `*DATA`, `*STATUS`, `*STRB`
 
 ```
@@ -27,14 +25,14 @@ Possible signal set:
   {name: "wstrb",  wave: "x3x4.x.|x5678x."},
   {name: "wdata",  wave: "x3x4.x.|x5678x."},
   {name: "wvalid", wave: "0101.0.|.11110."},
-  {name: "wready", wave: "1.0.10.|1.1111."},
+  {name: "wack",   wave: "1.0.10.|1.1111."},
   {name: "wstatus",wave: "0..3040|..56780"}
   ],
   ["read",
   {name: "raddr",  wave: "x3x4.x.|x5678x."},
   {name: "rstrb",  wave: "x3x4.x.|x5678x."},
   {name: "rvalid", wave: "0101.0.|.11110."},
-  {name: "rready", wave: "1.0.10.|1.1111."},
+  {name: "rack",   wave: "1.0.10.|1.1111."},
   {name: "rdata",  wave: "0..3040|..56780"},
   {name: "rstatus",wave: "0..3040|..56780"}
   ]
@@ -43,6 +41,6 @@ Possible signal set:
 
 Definitions of core types:
 
- * **Master cores** include CPUs and other drivers that issue transactions to other cores. These cores only have a master interface.
- * **Peripheral cores** include peripherals that receive transactions and act on them. These cores only have a slave interface.
- * **Infrastructure cores** include interconnects, FIFOs, and other cores that transform input requests into output requests. Infrastructures do not perform nontrivial conversions, e.g. a MM2MM DMA core that has a control interface and 2 memory-mapped interfaces should be considered a peripheral and two masters that internally interact with each other.
+ * **Controller cores** include CPUs and other drivers that issue transactions to other cores. These cores only have a controlling interface.
+ * **Peripheral cores** include peripherals that receive transactions and act on them. These cores only have a peripheral interface.
+ * **Infrastructure cores** include interconnects, FIFOs, and other cores that map between input requests and output requests. Infrastructures do not perform nontrivial conversions, e.g. a MM2MM DMA core that has a control interface and 2 memory-mapped interfaces should be considered a peripheral and two controllers that internally interact with each other.
