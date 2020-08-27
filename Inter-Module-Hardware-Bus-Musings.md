@@ -10,12 +10,14 @@ Goals:
 * At most one outstanding transaction on each channel at a time
 * No separate burst support (this shouldn't be necessary if 100% throughput is possible without bursts).
 
-Bus definition will include a ready-made set of formal properties (and ideally bus standard converters)
+Bus definition will include a ready-made set of formal properties (and ideally bus standard converters).
 
 Possible signal set:
 
  * Handshakes: `*VALID`, `*ACK`, `*DONE`
  * Data: `*ADDR`, `*DATA`, `*STATUS`, `*STRB`
+
+Wavedrom brainstorming:
 
 ```
 {signal: [
@@ -45,4 +47,12 @@ Definitions of core types:
 
  * **Controller cores** include CPUs and other drivers that issue transactions to other cores. These cores only have a controlling interface.
  * **Peripheral cores** include peripherals that receive transactions and act on them. These cores only have a peripheral interface.
- * **Infrastructure cores** include interconnects, FIFOs, and other cores that map between input requests and output requests. Infrastructures do not perform nontrivial conversions, e.g. a MM2MM DMA core that has a control interface and 2 memory-mapped interfaces should be considered a peripheral and two controllers that internally interact with each other.
+ * **Infrastructure cores** include interconnects, FIFOs, and other cores that map between input requests and output requests. Infrastructures do not perform nontrivial conversions, e.g. a MM2MM DMA core that has a peripheral interface for control/status and 2 memory-mapped controller interfaces should be considered a peripheral and two controllers that internally interact with each other.
+
+Signal semantics:
+
+`*VALID` signals from a controller to a peripheral signal when the data being transmitted is valid. `*RECV` signals from a peripheral to a controller signal an acknowledgement of the request. Data must be held constant while `*VALID` until `*VALID` and `*RECV` simultaneously for a clock cycle. `*DONE` signals a response from a peripheral to a controller. Data that is sent in this direction (e.g. `RDATA`) must be sent on the same clock cycle. A peripheral interface may tie together `*RECV` and `*DONE`, in which case the handshaking reduces to the `*VALID` and `*READY` handshaking of the AXI protocol.
+
+Allow or block combinational paths between inputs and outputs? (Initial thought is allow for peripherals and disallow for infrastructures, but would this cause problems down the line? Would this be compatible with the goal of avoiding skid buffers on peripherals?)
+
+Allow or forbid bus aborts? Thinking not having bus aborts to push complexity onto controllers and infrastructures?
