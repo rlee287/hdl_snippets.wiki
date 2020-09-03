@@ -14,6 +14,7 @@ Other goals (mutable):
   * Skid buffers, if required, should go on controlling interfaces (this would be an immutable goal but I'm beginning to doubt if this is actually possible with registered signals)
   * The simplest peripheral should be able to achieve 100% throughput without requiring a FIFO-type structure.
 * Result of reading and writing to same address: both are rejected with an error
+* There is no backpressure when results are sent from a peripheral to a controller: the controller should only have as many outstanding transactions as it is prepared to handle responses for
 
 Bus definition will include a ready-made set of formal properties (and ideally bus standard converters).
 
@@ -56,7 +57,9 @@ Definitions of core types:
 
 Signal semantics:
 
-`*VALID` signals from a controller to a peripheral signal when the data being transmitted is valid. `*RECV` signals from a peripheral to a controller signal an acknowledgement of the request. Data must be held constant while `*VALID` until `*VALID` and `*RECV` simultaneously for a clock cycle. `*DONE` is pulsed for a single clock cycle to signal a response from a peripheral to a controller. Data signals (e.g. `RDATA`) must be sent on the same clock cycle. A peripheral interface may tie together `*RECV` and `*DONE`, in which case the handshaking may reduce to the `*VALID` and `*READY` handshaking of the AXI protocol. A peripheral interface may also tie `*RECV` high if it never needs to provide backpressure.
+`*VALID` signals from a controller to a peripheral signal when the data being transmitted is valid. `*RECV` signals from a peripheral to a controller signal an acknowledgement of the request. Data must be held constant while `*VALID` until `*VALID` and `*RECV` simultaneously for a clock cycle. `*DONE` is pulsed for a single clock cycle to signal a response from a peripheral to a controller to send a response. Data signals (e.g. `RDATA`) must be sent on the same clock cycle. Responses must be sent in order.
+
+A peripheral interface may tie together `*RECV` and `*DONE`, in which case the handshaking may reduce to the `*VALID` and `*READY` handshaking of the AXI protocol. A peripheral interface may also tie `*RECV` high if it never needs to provide backpressure.
 
 `*DATA` and `*STRB` have the same meaning as in the AXI protocol.
 
