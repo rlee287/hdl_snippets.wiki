@@ -62,7 +62,7 @@ Signal semantics:
 
 Unsure points:
 
-* Would `*STALL` be a better name than `*RECV`, with the signal inverted from its current meaning?
+* Would `*STALL` be a better name than `*RECV`, with the signal inverted from its current meaning? Perhaps `*REQ` and `*ACK`?
 * Allow or block combinational paths between inputs and outputs? (Initial thought is allow for peripherals and disallow for infrastructures, but would this cause problems down the line? Would this be compatible with the goal of avoiding skid buffers on peripherals?)
 * Allow or forbid bus aborts? Thinking not having bus aborts to push the complexity of aborting/finishing out transactions onto controllers and infrastructures?
 * Burst support? This shouldn't be necessary if 100% throughput is possible without bursts, but may still be useful for cores like a caching intermediary.
