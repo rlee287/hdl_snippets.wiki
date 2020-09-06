@@ -9,6 +9,7 @@ Goals (immutable):
 * Return all results at the same time as when they are ready (i.e. no separate W and B channels as AXI does it)
 * Allow for very simple implementations while also scaling robustly to very complex designs when more performance is required
   * 100% throughput support, while provide signalling semantics that support <100% throughput
+  * If there ends up being a base version and extended version, a base to extended converter should be able to pass through core signals and tie new ones to constants
 
 Other goals (mutable):
 * Consequences of "Push as much implementation complexity as possible onto controllers and away from peripherals"
@@ -19,9 +20,9 @@ Other goals (mutable):
 
 Bus definition will include a ready-made set of formal properties (and ideally bus standard converters).
 
-Signal set:
+Signal set (basic):
 
- * Handshakes: `*VALID`, `*ACK`, `*DONE`
+ * Handshakes: `*REQ`, `*ACK`, `*DONE`
  * Data: `*ADDR`, `*DATA`, `*STATUS`, `*STRB`
 
 Wavedrom brainstorming:
@@ -33,16 +34,16 @@ Wavedrom brainstorming:
   {name: "waddr",  wave: "x3x4.x.|x5678x."},
   {name: "wstrb",  wave: "x3x4.x.|x5678x."},
   {name: "wdata",  wave: "x3x4.x.|x5678x."},
-  {name: "wvalid", wave: "0101.0.|.11110."},
-  {name: "wrecv",  wave: "1.0.10.|1.11111"},
+  {name: "wreq", wave: "0101.0.|.11110."},
+  {name: "wack",  wave: "1.0.10.|1.11111"},
   {name: "wdone",  wave: "0..1010|..11110"},
   {name: "wstatus",wave: "0..3040|..56780"}
   ],
   ["read",
   {name: "raddr",  wave: "x3x4.x.|x5678x."},
   {name: "rstrb",  wave: "x3x4.x.|x5678x."},
-  {name: "rvalid", wave: "0101.0.|.11110."},
-  {name: "rrecv",  wave: "1.0.10.|1.11111"},
+  {name: "rreq", wave: "0101.0.|.11110."},
+  {name: "rack",  wave: "1.0.10.|1.11111"},
   {name: "rdone",  wave: "0..1010|..11110"},
   {name: "rdata",  wave: "0..3040|..56780"},
   {name: "rstatus",wave: "0..3040|..56780"}
@@ -58,18 +59,18 @@ Definitions of core types:
 
 Signal semantics:
 
-`*VALID` signals from a controller to a peripheral signal when the data being transmitted is valid. `*RECV` signals from a peripheral to a controller signal an acknowledgement of the request. Data must be held constant while `*VALID` until `*VALID` and `*RECV` simultaneously for a clock cycle. `*DONE` is pulsed for a single clock cycle to signal a response from a peripheral to a controller to send a response. Data signals (e.g. `RDATA`) must be sent on the same clock cycle. Responses must be sent in order.
+`*REQ` signals from a controller to a peripheral signal when the data being transmitted is valid. `*ACK` signals from a peripheral to a controller signal an acknowledgement of the request. Data must be held constant while `*REQ` until `*REQ` and `*ACK` simultaneously for a clock cycle. `*DONE` is pulsed for a single clock cycle to signal a response from a peripheral to a controller to send a response. Data signals (e.g. `RDATA`) must be sent on the same clock cycle. Responses must be sent in order.
 
-A peripheral interface may tie together `*RECV` and `*DONE`, in which case the handshaking may reduce to the `*VALID` and `*READY` handshaking of the AXI protocol. A peripheral interface may also tie `*RECV` high if it never needs to provide backpressure.
+A peripheral interface may tie together `*ACK` and `*DONE`, in which case the handshaking may reduce to the `*VALID` and `*READY` handshaking of the AXI protocol. A peripheral interface may also tie `*ACK` high if it never needs to provide backpressure.
 
 `*DATA` and `*STRB` have the same meaning as in the AXI protocol. This specification also allows for an `RSTRB` to avoid attempted reads from write-only bytes.
 
 Unsure points:
 
-* Would `*STALL` be a better name than `*RECV`, with the signal inverted from its current meaning? Perhaps `*REQ` and `*ACK`?
 * Allow or block combinational paths between inputs and outputs? (Initial thought is allow for peripherals and disallow for infrastructures, but would this cause problems down the line? Would this be compatible with the goal of avoiding skid buffers on peripherals?)
 * Allow or forbid bus aborts? Thinking not having bus aborts to push the complexity of aborting/finishing out transactions onto controllers and infrastructures?
-* Burst support? This shouldn't be necessary if 100% throughput is possible without bursts, but may still be useful for cores like a caching intermediary.
+* Burst support? This shouldn't be necessary if 100% throughput is possible without bursts, but may still be useful for cores like a caching intermediary or for DDR RAM interfaces. If bursts, then burst limit length?
+* ID signal for reordering? Add requirement that peripherals will only see a single ID value-would this solve the complexity issues that come with the `ID` signal in AXI?
 * `*CACHE` signal to determine cachability (but then what about cache coherence? Adopt a snoopy cache?)
 
 Cores to provide (some of these may be useful for other buses as well):
