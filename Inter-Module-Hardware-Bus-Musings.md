@@ -1,4 +1,4 @@
-Ideas for a bus standard somewhere in between Wishbone and AXI-Lite.
+Ideas for a bus standard somewhere in between Wishbone and AXI-Lite. (At some future point this should be copied into another repo and given a proper specification document.)
 
 Two channels: a read channel and a write channel.
 
@@ -7,12 +7,13 @@ Goals (immutable):
 * Push as much implementation complexity as possible onto controllers and away from peripherals
 * Well-defined semantics for which happens if both read and writes are attempted simultaneously to the same address
 * Return all results at the same time as when they are ready (i.e. no separate W and B channels as AXI does it)
-* 100% throughput support, while provide signalling semantics that support <100% throughput
+* Allow for very simple implementations while also scaling robustly to very complex designs when more performance is required
+  * 100% throughput support, while provide signalling semantics that support <100% throughput
 
 Other goals (mutable):
 * Consequences of "Push as much implementation complexity as possible onto controllers and away from peripherals"
   * Skid buffers, if required, should go on controlling interfaces (this would be an immutable goal but I'm beginning to doubt if this is actually possible with registered signals)
-  * The simplest peripheral should be able to achieve 100% throughput without requiring a FIFO-type structure.
+  * The simplest peripheral should be able to achieve 100% throughput without requiring a FIFO-type structure
 * Result of reading and writing to same address: both are rejected with an error
 * There is no backpressure when results are sent from a peripheral to a controller: the controller should only have as many outstanding transactions as it is prepared to handle responses for
 
@@ -61,7 +62,7 @@ Signal semantics:
 
 A peripheral interface may tie together `*RECV` and `*DONE`, in which case the handshaking may reduce to the `*VALID` and `*READY` handshaking of the AXI protocol. A peripheral interface may also tie `*RECV` high if it never needs to provide backpressure.
 
-`*DATA` and `*STRB` have the same meaning as in the AXI protocol.
+`*DATA` and `*STRB` have the same meaning as in the AXI protocol. This specification also allows for an `RSTRB` to avoid attempted reads from write-only bytes.
 
 Unsure points:
 
@@ -70,3 +71,13 @@ Unsure points:
 * Allow or forbid bus aborts? Thinking not having bus aborts to push the complexity of aborting/finishing out transactions onto controllers and infrastructures?
 * Burst support? This shouldn't be necessary if 100% throughput is possible without bursts, but may still be useful for cores like a caching intermediary.
 * `*CACHE` signal to determine cachability (but then what about cache coherence? Adopt a snoopy cache?)
+
+Cores to provide (some of these may be useful for other buses as well):
+* Infrastructures
+  * Interconnects
+  * Size converters
+  * Conversion to/from AXI-Lite
+    * Do not know enough about Wishbone to attempt writing bus protocol converters for it
+    * Currently lack the expertise required to attempt tackling full AXI
+  * Endian-ness converters (May synthesize to wires but also potentially complicated by unaligned accesses)
+* Example controllers and peripherals
