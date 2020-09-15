@@ -73,6 +73,9 @@ Unsure points:
 * ID signal for reordering? Add requirement that peripherals will only see a single ID value-would this solve the complexity issues that come with the `ID` signal in AXI?
 * `*CACHE` signal to determine cachability (but then what about cache coherence? Adopt a snoopy cache?)
 
+Concerns:
+* An insufficiently deep FIFO on the controller side (for peripheral latency) could drastically drop throughput to 50% because of a send-wait-catchup cycle
+
 Cores to provide (some of these may be useful for other buses as well):
 * Infrastructures
   * Interconnects
