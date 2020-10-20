@@ -40,3 +40,10 @@ This is a fairly unorganized set of points, but here goes:
  * Replacement for GTKWave
 
 Points so far from awygle and Sayfrog
+
+JohnMoser:
+
+> maybe teach it to take two source files and tell you WHY one has more resource usage or worse timing than the other
+> I'm having issues where simplifying things so the route through the source code logic is nice and clean causes timing to get worse, or reducing the number of inputs causes LUT usage to spike
+
+Perhaps use that jokey FizzBuzz solution as a testcase for weird synthesis behavior?
