@@ -70,11 +70,12 @@ Unsure points:
 * Allow or block combinational paths between inputs and outputs? (Initial thought is allow for peripherals and disallow for infrastructures, but would this cause problems down the line? Would this be compatible with the goal of avoiding skid buffers on peripherals?)
 * Allow or forbid bus aborts? Thinking not having bus aborts to push the complexity of aborting/finishing out transactions onto controllers and infrastructures?
 * Burst support? This shouldn't be necessary if 100% throughput is possible without bursts, but may still be useful for cores like a caching intermediary or for DDR RAM interfaces. If bursts, then burst limit length?
-* ID signal for reordering? Add requirement that peripherals will only see a single ID value-would this solve the complexity issues that come with the `ID` signal in AXI?
+* ID signal for reordering? Add requirement that peripherals will only see a single ID value-would this solve the complexity issues that come with the `ID` signal in AXI? (This could alternately be solved by shrinking the number of possible ID values significantly)
 * `*CACHE` signal to determine cachability (but then what about cache coherence? Adopt a snoopy cache?)
 
 Concerns:
 * An insufficiently deep FIFO on the controller side (for peripheral latency) could drastically drop throughput to 50% because of a send-wait-catchup cycle
+* Add some way to lock the bus and perform a set of atomic operations
 
 Cores to provide (some of these may be useful for other buses as well):
 * Infrastructures
